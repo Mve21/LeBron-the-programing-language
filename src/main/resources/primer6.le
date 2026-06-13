@@ -1,0 +1,6 @@
+|Dunk Cleveland{|
+(* Semantička greška (parser je ne hvata): 'LeResult' se koristi bez deklaracije *)
+|LeResult from Zhuri|
+|LePrint(LeResult)|
+|Ohio Bronny|
+|}|

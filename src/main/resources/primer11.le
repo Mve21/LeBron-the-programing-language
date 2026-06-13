@@ -1,0 +1,24 @@
+(* Primer 11: nizovi, Glaze konstanta, decimale i stepenovanje *)
+|Glaze LeSize James|
+
+|Dunk Cleveland{|
+|Dunk LeArr[LeSize]|
+|Dunk LeMat[LeBron][LeBron]|
+|Dunk LeI|
+
+|L-train(LeI from Bronny, LeI good LeSize, LeI from LeI passes-to Zhuri){|
+    |LeArr[LeI] from LeI alley-oop-to LeI|
+    |LePrint(LeArr[LeI])|
+|}|
+
+|LeMat[Zhuri][Bronny] from LeArr[LeBron] passes-to Zhuri|
+|LeScan(LeMat[Bronny][Zhuri])|
+|LePrint(LeMat[Zhuri][Bronny])|
+
+|Lay-up LeSmall from Bronny.Bronny_Gloria|
+|LePrint(LeSmall)|
+
+|Dunk LePow from LeBron dunks-on Zhuri_Bronny|
+|LePrint(LePow)|
+|Ohio Bronny|
+|}|

@@ -1,0 +1,105 @@
+=== Gramatika LeBron jezika ===
+
+--- Leksičke konvencije ---
+
+* Kod se piše u linijama uokvirenim znakom '|', npr:  |Dunk Cleveland{|
+  Svaka neprazna linija koja NIJE uokvirena sa '|' je komentar i preskače se cela.
+
+* Identifikatori moraju počinjati prefiksom "Le" (npr. LeScore, LeArr).
+
+* Brojevi se pišu rečima-ciframa:
+    0=Bronny  1=Zhuri  2=LeBron  3=James  4=Savannah
+    5=Gloria  6=Bryce  7=King    8=Goat   9=Sunshine
+  '_' spaja cifre u višecifren broj:   Zhuri_Bronny        = 10
+  '.' je decimalna tačka:              Zhuri.Bronny_Gloria = 1.05
+  Višecifren broj ne sme počinjati nulom (Bronny_Zhuri je greška).
+
+* Ključne reči:
+  tipovi:    Dunk=INT  Lay-up=FLOAT  Jelly=DOUBLE  Middie=BOOL  Three=CHAR  Block=STRING
+  naredbe:   LePrint=PRINT  LeScan=SCAN  Cleveland=MAIN  Ohio=RETURN  Glaze=DEFINE
+  operatori: from=ASSIGN  passes-to=ADD  fouled-by=SUBTRACT  alley-oop-to=MULTIPLY
+             blocked-by=DIVIDE  %=PERCENT(ostatak)  dunks-on=POW  Brick=NEG(unarni minus)
+  poređenja: good=LT  not-bad=LE  bad=GT  not-good=GE  coast-to-coast=EQ  chase-down=NEQ
+  logika:    and=AND  or=OR
+  grananje:  LBJ=IF  Bron-Bron=ELSE_IF  Chosen-one=ELSE  L-train=FOR  LeGoat=WHILE
+
+* Zagrade: LPAREN/RPAREN -> ()   LBRACKET/RBRACKET -> []   LUGLASTA/RUGLASTA -> {}
+
+// Pomoćna struktura za novi red
+N_L = NEWLINE { NEWLINE }
+
+--- Top level ---
+program      = N_L { top_element } N_L ;
+
+top_element  = main_function | function_def | declaration | define ;
+
+define       = DEFINE IDENT expression ;
+
+main_function = INT MAIN LUGLASTA N_L { statement } N_L return N_L RUGLASTA ;
+return        = RETURN expression ;
+
+function_def  = void_function | function ;
+void_function = IDENT LPAREN [ param_list ] RPAREN LUGLASTA { statement } RUGLASTA ;
+function      = type IDENT LPAREN [ param_list ] RPAREN LUGLASTA { statement | return } RUGLASTA ;
+param_list    = type IDENT { SEPARATOR_COMMA type IDENT } ;
+
+statement    = [N_L] stmt_content [N_L] ;
+stmt_content = declaration
+             | assignment
+             | function_call
+             | if_stmt
+             | loop_stmt
+             | print_stmt
+             | scan_stmt ;
+
+--- Deklaracije ---
+declaration = type decl_list ;
+decl_list   = decl_item { SEPARATOR_COMMA decl_item } ;
+decl_item   = IDENT [ array_dims ] [ ASSIGN init_value ] ;
+
+// Dozvoljava i prazne zagrade pri deklaraciji nizova
+array_dims  = LBRACKET [ expression ] RBRACKET { LBRACKET [ expression ] RBRACKET } ;
+
+init_value  = expression ;
+
+type = INT | FLOAT | DOUBLE | CHAR | STRING | BOOL ;
+
+--- Dodela ---
+assignment = identifier ASSIGN expression ;
+identifier = IDENT { LBRACKET expression RBRACKET } ;
+
+--- Izrazi ---
+expression = add ;
+add        = mul { ( ADD | SUBTRACT ) mul } ;
+mul        = unary { ( MULTIPLY | DIVIDE | PERCENT ) unary } ;
+unary      = { ADD | SUBTRACT | NEG } power ;
+power      = primary [ POW power ] ;
+
+primary = NUMBER
+        | function_call
+        | identifier
+        | LPAREN expression RPAREN ;
+
+function_call = IDENT LPAREN [ args ] RPAREN ;
+
+args = expression { SEPARATOR_COMMA expression } ;
+
+--- Grananje i petlje ---
+if_stmt   = IF LPAREN condition RPAREN LUGLASTA { statement } RUGLASTA
+            { ELSE_IF LPAREN condition RPAREN LUGLASTA { statement } RUGLASTA }
+            [ ELSE LUGLASTA { statement } RUGLASTA ] ;
+
+loop_stmt = FOR LPAREN for_part SEPARATOR_COMMA condition SEPARATOR_COMMA for_part RPAREN
+                LUGLASTA { statement } RUGLASTA
+          | WHILE LPAREN condition RPAREN LUGLASTA { statement } RUGLASTA ;
+
+// u for zaglavlju deklaracija ima tačno jednu stavku (zarez razdvaja delove zaglavlja)
+for_part  = type decl_item | assignment | function_call ;
+
+condition  = expression rel_op expression { logical_op condition } ;
+rel_op     = LT | LE | GT | GE | EQ | NEQ ;
+logical_op = AND | OR ;
+
+--- Print, Scan ---
+print_stmt = PRINT LPAREN expression RPAREN ;
+scan_stmt  = SCAN LPAREN identifier RPAREN ;
